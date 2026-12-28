@@ -1,0 +1,3345 @@
+{
+  "info": {
+    "_postman_id": "5d12f4bf-0de2-4f64-a278-a52e3d61f8e5",
+    "name": "TEST_API_NUOC_HOA_VAN_OANH",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60705733",
+    "_collection_link": "https://go.postman.co/collection/60705733-5d12f4bf-0de2-4f64-a278-a52e3d61f8e5?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "API_01_Lay_Du_Lieu_Cua_Hang",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://ais-dev-lonltatxyog4gbgkksk72f-342411547896.asia-east1.run.app/api/store/bootstrap",
+          "protocol": "https",
+          "host": [
+            "ais-dev-lonltatxyog4gbgkksk72f-342411547896",
+            "asia-east1",
+            "run",
+            "app"
+          ],
+          "path": [
+            "api",
+            "store",
+            "bootstrap"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_02_Dang_Ky_Tai_Khoan",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Referer",
+            "value": "http://localhost:3000/"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "\r\n{\r\n  \"hoTen\": \"Nguyen Van Test\",\r\n  \"soDienThoai\": \"0912345678\",\r\n  \"email\": \"test.api02@example.com\",\r\n  \"diaChi\": \"Me Linh, Ha Noi\",\r\n  \"matKhau\": \"Test123456\",\r\n  \"tenDangNhap\": \"test_api02\",\r\n  \"vaiTro\": \"KhachHang\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_03_Dang_Nhap",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Referer",
+            "value": "http://localhost:3000/"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"admin.vanoanh@perfume.vn\",\r\n    \"matKhau\": \"123456\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_04_Kiem_Tra_Dang_Nhap",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/auth/me",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_05_Dang_Xuat",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Referer",
+            "value": "http://localhost:3000/"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/auth/logout",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "logout"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_06_Kiem_Tra_Sau_Dang_Xuat",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Đã đăng xuất thành công\", function () {",
+              "    pm.expect(pm.response.code).to.eql(200);",
+              "    pm.expect(pm.response.json().user).to.eql(null);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/auth/me",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_07_Kiem_Tra_Lay_Gio_Hang",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/cart",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "cart"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_08_Them_San_Pham_Vao_Gio_Hang",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Referer",
+            "value": "http://localhost:3000/"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"maNH\": \"NH01\",\r\n  \"soLuong\": 1\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/cart/items",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "cart",
+            "items"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_09_Kiem_Tra_Gio_Hang_Sau_Khi_Them_SP",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/cart",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "cart"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_10_Cap_Nhat_So_Luong_Trong_Gio_Hang",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Referer",
+            "value": "http://localhost:3000/"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"soLuong\": 2\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/cart/items/NH01",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "cart",
+            "items",
+            "NH01"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_11_Xoa_SP_Khoi_Gio_Hang",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Referer",
+            "value": "http://localhost:3000/"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/cart/items/NH02",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "cart",
+            "items",
+            "NH02"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_12_Xoa_Toan_Bo_Gio_Hang",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Referer",
+            "value": "http://localhost:3000/"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/cart",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "cart"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_13_Tao_Don_Hang",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Referer",
+            "value": "http://localhost:3000/"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"tenKhachHang\": \"Nguyen Van Test\",\r\n  \"soDienThoai\": \"0912345678\",\r\n  \"diaChiGiao\": \"Me Linh, Ha Noi\",\r\n  \"ghiChu\": \"Giao hang trong gio hanh chinh\",\r\n  \"hinhThucThanhToan\": \"COD\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/orders",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "orders"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_14_Xem_Danh_Sach_Don_Hang_Cua_Toi",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/orders/my",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "orders",
+            "my"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_15_Huy_Don_Hang",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Referer",
+            "value": "http://localhost:3000/"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/orders/DH20261207-692/cancel",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "orders",
+            "DH20261207-692",
+            "cancel"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_16_Thiet_Lap_Admin",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Referer",
+            "value": "http://localhost:3000/"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"hoTen\": \"Quản Trị Viên Hệ Thống\",\r\n  \"email\": \"admin.vanoanh@perfume.vn\",\r\n  \"matKhau\": \"Admin123456\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/setup-admin",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "setup-admin"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_17_Kich_Hoat_Tai_Khoan_Quan_Ly",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Referer",
+            "value": "http://localhost:3000/"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"maTK\": \"TK02\",\r\n  \"matKhau\": \"QuanLy123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/activate-role",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "activate-role"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_18_Kich_Hoat_Nhan_Vien_TK03",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Referer",
+            "value": "http://localhost:3000/"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"maTK\": \"TK03\",\r\n  \"matKhau\": \"NhanVien123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/activate-role",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "activate-role"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_19_Kich_Hoat_Nhan_Vien_TK04",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Referer",
+            "value": "http://localhost:3000/"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"maTK\": \"TK04\",\r\n    \"matKhau\": \"NhanVien123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/activate-role",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "activate-role"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_20_Kich_Hoat_Khach_Hang_TK05",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Referer",
+            "value": "http://localhost:3000/"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"maTK\": \"TK05\",\r\n    \"matKhau\": \"KhachHang123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/activate-role",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "activate-role"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_21_Doi_Mat_Khau",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"matKhauCu\": \"SaiMatKhau123\",\r\n    \"matKhauMoi\": \"KhachHang456\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/change-password",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "change-password"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_22_Kiem_Tra_Phan_Quyen_Khach_Hang",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/admin/dashboard",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "dashboard"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_23_Dang_Nhap_Nhan_Vien_TK03",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"binh.sales@vanoanh.vn\",\r\n  \"matKhau\": \"NhanVien123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_24_Kiem_Tra_Quyen_Truy_Cap_Cua_Nhan_Vien_TK03",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/admin/dashboard",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "dashboard"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_25_Kiem_Tra_Phan_Quyen_Tao_Tai_Khoan_Nhan_Vien",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/accounts",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "accounts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_26_Kiem_Tra_Tai_Khoan_Dang_Dang_Nhap",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/auth/me",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_27_Kiem_Tra_Quyen_Dat_Lai_Mat_Khau",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/accounts/TK05/reset-password",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "accounts",
+            "TK05",
+            "reset-password"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_28_Kiem_Tra_Quyen_Phan_Cap_Tai_Khoan",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"newRole\": \"NhanVien\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/accounts/TK05/role",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "accounts",
+            "TK05",
+            "role"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_29_Kiem_Tra_Quyen_Khoa_Tai_Khoan",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/accounts/TK05/lock",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "accounts",
+            "TK05",
+            "lock"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_30_Dang_Nhap_Quan_Ly_TK02",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"ntvoanh181206@gmail.com\",\r\n  \"matKhau\": \"QuanLy123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_31_Kiem_Tra_Quyen_Truy_Cap_Trang_Quan_Tri_Quan_Ly",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/admin/dashboard",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "dashboard"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_32_Dang_Nhap_Nhan_Vien_TK03",
+      "request": {
+        "auth": {
+          "type": "bearer"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"binh.sales@vanoanh.vn\",\r\n  \"matKhau\": \"NhanVien123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_33_Dang_Nhap_Quan_Ly_TK02",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"ntvoanh181206@gmail.com\",\r\n  \"matKhau\": \"QuanLy123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_34_Kiem_Tra_Quan_Ly_Tao_Tai_Khoan",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"hoTen\": \"Nguyen Van Test API\",\r\n  \"email\": \"test.manager.api@example.com\",\r\n  \"soDienThoai\": \"0976543210\",\r\n  \"matKhau\": \"Test123456\",\r\n  \"vaiTro\": \"NhanVien\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/accounts",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "accounts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_35_Kiem_Tra_Danh_Sach_Tai_Khoan",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/admin/dashboard",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "dashboard"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_36_Kiem_Tra_Quyen_Dashboard_Nhan_Vien",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/admin/dashboard",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "dashboard"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_37_Xac_Nhan_Tai_Khoan_Dang_Nhap",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/auth/me",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_38_Kiem_Tra_Nhan_Vien_Khong_Duoc_Tao_Tai_Khoan",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"hoTen\": \"Nguyen Van Test API 38\",\r\n    \"email\": \"test.api38@example.com\",\r\n    \"soDienThoai\": \"0976543211\",\r\n    \"matKhau\": \"Test123456\",\r\n    \"vaiTro\": \"NhanVien\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/accounts",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "accounts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_39_Kiem_Tra_Nhan_Vien_Khong_Duoc_Khoa_Tai_Khoan",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/accounts/TK05/lock",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "accounts",
+            "TK05",
+            "lock"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_40_Kiem_Tra_Dang_Nhap_Tai_Khoan_Bi_Khoa",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"cuong.tran@gmail.com\",\r\n  \"matKhau\": \"KhachHang123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_41_Kiem_Tra_Tai_Khoan_Bi_Khoa_Khong_Xac_Thuc",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": " \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/auth/me",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_42_Kiem_Tra_Trang_Thai_Khoa_TK05",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/admin/dashboard",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "dashboard"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_43_Kiem_Tra_Nhan_Vien_Khong_Duoc_Tao_Tai_Khoan",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0ya6}}.eyJtYVRLIjoiVEswMyIsInZhaVRybyI6Ik5oYW5WaWVuIiwiZW1haWwiOiJiaW5oLnNhbGVzQHZhbm9hbmgudm4iLCJpYXQiOjE3OTY3NDQzNDAsImV4cCI6MTc5NzM0OTE0MH0.63UC7dq7Fj5PnglhRqe7rF3Llf7OPOAxNuu97FUGQzs",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"hoTen\": \"Nguyen Van Test API\",\r\n  \"tenDangNhap\": \"test_api43\",\r\n  \"email\": \"test_api43@example.com\",\r\n  \"soDienThoai\": \"0987654321\",\r\n  \"matKhau\": \"Test123456\",\r\n  \"vaiTro\": \"NhanVien\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/accounts",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "accounts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_44_Kiem_Tra_Nhan_Vien_Khong_Duoc_Phan_Quyen",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"newRole\": \"NhanVien\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/accounts/TK05/role",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "accounts",
+            "TK05",
+            "role"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_45_Kiem_Tra_Khoa_Tai_Khoan",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_1dzh}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"khoa\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/accounts/TK05/lock",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "accounts",
+            "TK05",
+            "lock"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_46_Kiem_Tra_Danh_Sach_Tai_Khoan",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0khz}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/admin/dashboard",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "dashboard"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_47_Kiem_Tra_Nhan_Vien_Khong_Duoc_Khoa_Tai_Khoan",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"email\": \"ntvoanh181206@gmail.com\",\r\n  \"matKhau\": \"QuanLy123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_48_Kiem_Tra_Dashboard_Nhan_Vien",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_13ag}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/admin/dashboard",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "dashboard"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_49_Kiem_Tra_Nhan_Vien_Khong_Duoc_Xem_Danh_Sach_Tai_Khoan",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_1dz4}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/admin/dashboard",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "dashboard"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_50_Kiem_Tra_Nhan_Vien_Khong_Duoc_Tao_Tai_Khoan",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0nfr}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/admin/accounts",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "accounts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_51_Kiem_Tra_Nhan_Vien_Khong_Duoc_Phep_Khoa_Tai_Khoan",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0wvn}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/auth/me",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_52_Kiem_Tra_Dashboard_Nhan_Vien",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0wvn}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/admin/dashboard",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "dashboard"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_53_Kiem_Tra_Nhan_Vien_Khong_Duoc_Tao_Tai_Khoan",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0tth}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/accounts",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "accounts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_54_Kiem_Tra_Danh_Sach_Tai_Khoan",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_02oh}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/api/admin/dashboard",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "dashboard"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_55_Kiem_Tra_Vai_Tro_Khong_Hop_Le",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_12ar}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"newRole\": \"SinhVien\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/accounts/TK08_384/role",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "accounts",
+            "TK08_384",
+            "role"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_56_Cap_Nhat_Vai_Tro_Hop_Le",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_18ty}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"newRole\": \"QuanLy\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/accounts/TK08_384/role",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "accounts",
+            "TK08_384",
+            "role"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_57_Khoa_Tai_Khoan",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_13ro}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/admin/accounts/TK07_863/lock",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "accounts",
+            "TK07_863",
+            "lock"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_58_Mo_Khoa_Tai_Khoan",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_1582}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/admin/accounts/TK07_863/lock",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "accounts",
+            "TK07_863",
+            "lock"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_59_Kiem_Tra_Dang_Nhap_Tai_Khoan_Mo_Khoa",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0c4j}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"email\": \"ntvoanh181206@gmail.com\",\r\n    \"matKhau\": \"QuanLy123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/auth/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_60_Kiem_Tra_Nhan_Vien_Khong_Duoc_Xem_Danh_Sach_Tai_Khoan",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0sxx}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/accounts",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "accounts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_61_Nhan_Vien_Khong_Duoc_Dat_Lai_Mat_Khau",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_02lk}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"newPassword\": \"MatKhauMoi123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/accounts/TK08_384/reset-password",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "accounts",
+            "TK08_384",
+            "reset-password"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_62_Quan_Ly_Khong_Duoc_Cap_Quyen_Admin",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_1apv}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"newRole\": \"Admin\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/accounts/TK07_863/role",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "accounts",
+            "TK07_863",
+            "role"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_63_Nhan_Vien_Khong_Duoc_Them_Nhan_Vien",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_1cx0}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"hoTen\": \"Nguyen Van Test Staff\",\r\n  \"chucVu\": \"Nhân viên bán hàng\",\r\n  \"gioiTinh\": \"Nam\",\r\n  \"ngaySinh\": \"1998-01-01\",\r\n  \"soDienThoai\": \"0987654321\",\r\n  \"diaChi\": \"Ha Noi\",\r\n  \"luong\": 8000000\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/staff",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "staff"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_64_Them_Nhan_Vien_Thanh_Cong",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_05h5}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"hoTen\": \"Nguyen Van Test Staff\",\r\n  \"chucVu\": \"Nhân viên bán hàng\",\r\n  \"gioiTinh\": \"Nam\",\r\n  \"ngaySinh\": \"1998-01-01\",\r\n  \"soDienThoai\": \"0987654321\",\r\n  \"diaChi\": \"Ha Noi\",\r\n  \"luong\": 8000000\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/staff",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "staff"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_65_Xoa_Nhan_Vien_Thanh_Cong",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_15jq}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/staff/NV05_172",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "staff",
+            "NV05_172"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_66_Kiem_Tra_Phan_Ca_Trung",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_1bmi}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"maNV\": \"NV01\",\r\n  \"tenNV\": \"Trần Thị Bình\",\r\n  \"ngay\": \"2026-10-05\",\r\n  \"ca\": \"Ca Sáng (8h - 12h)\",\r\n  \"ghiChu\": \"Kiểm tra phân ca trùng\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/shifts",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "shifts"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_67_Xoa_Ca_Lam_Viec",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0c4j}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/admin/shifts/CA01",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "shifts",
+            "CA01"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_68_Kiem_Tra_Xoa_Ca_Khong_Ton_Tai",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0c4j}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/admin/shifts/CA99",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "shifts",
+            "CA99"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_69_Them_Thuong_Hieu_Thanh_Cong",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0c4j}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"tenTH\": \"Test Brand API\",\r\n  \"xuatXu\": \"Pháp\",\r\n  \"moTa\": \"Thương hiệu thử nghiệm API 69\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/brands",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "brands"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_70_Kiem_Tra_Them_Thuong_Hieu_Thieu_Du_Lieu",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0c4j}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"tenTH\": \"\",\r\n  \"xuatXu\": \"\",\r\n  \"moTa\": \"Test dữ liệu thiếu\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/brands",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "brands"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_71_Xoa_Thuong_Hieu_Thu_Nghiem",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0c4j}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/admin/brands/TH17_338",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "brands",
+            "TH17_338"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_72_Kiem_Tra_Xoa_Thuong_Hieu_Dang_Duoc_Su_Dung",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0c4j}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/admin/brands/TH01",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "brands",
+            "TH01"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_73_Them_Nha_Cung_Cap_Thanh_Cong",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0c4j}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"tenNCC\": \"Nha Cung Cap Test API\",\r\n  \"soDienThoai\": \"0912345678\",\r\n  \"email\": \"test.ncc.api@example.com\",\r\n  \"diaChi\": \"Ha Noi\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/suppliers",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "suppliers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_74_Kiem_Tra_Them_NCC_Thieu_Du_Lieu",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0c4j}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"tenNCC\": \"\",\r\n  \"soDienThoai\": \"\",\r\n  \"email\": \"\",\r\n  \"diaChi\": \"\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/suppliers",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "suppliers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_75_Xoa_Nha_Cung_Cap_Thu_Nghiem",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0c4j}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/admin/suppliers/NCC04_327",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "suppliers",
+            "NCC04_327"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_76_Kiem_Tra_Xoa_NCC_Khong_Ton_Tai",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0c4j}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/admin/suppliers/NCC99",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "suppliers",
+            "NCC99"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_77_Them_Khach_Hang_Thanh_Cong",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0c4j}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"hoTen\": \"Nguyen Van Test Customer\",\r\n  \"soDienThoai\": \"0968123456\",\r\n  \"diaChi\": \"Ha Noi\",\r\n  \"email\": \"test.customer.api@example.com\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/customers",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "customers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_78_Kiem_Tra_Khach_Hang_Trung_Thong_Tin",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0c4j}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"hoTen\": \"Nguyen Van Test Customer\",\r\n  \"soDienThoai\": \"0968123456\",\r\n  \"diaChi\": \"Ha Noi\",\r\n  \"email\": \"test.customer.api@example.com\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/customers",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "customers"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_79_Kiem_Tra_Khong_Xoa_Khach_Hang_Da_Mua_Hang",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_01rc}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/admin/customers/KH01",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "customers",
+            "KH01"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_80_Kiem_Tra_Xoa_Khach_Hang_Khong_Ton_Tai",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_01rc}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/admin/customers/KH999",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "customers",
+            "KH999"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_81_Xoa_Khach_Hang_Thu_Nghiem_Thanh_Cong",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_01rc}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/api/admin/customers/KH06_692",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "customers",
+            "KH06_692"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_82_Cap_Nhat_Trang_Thai_Don_Hang",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_01rc}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Origin",
+            "value": " http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"newStatus\": \"DaXacNhan\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/orders/DH20261207-692/status",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "orders",
+            "DH20261207-692",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "PI_83_Cap_Nhat_Trang_Thai_Thanh_Toan_Don_Hang",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_01rc}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"status\": \"DaThanhToan\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/orders/DH20261207-692/payment",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "orders",
+            "DH20261207-692",
+            "payment"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_84_Kiem_Tra_Thanh_Toan_Don_Hang_Khong_Ton_Tai",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_01rc}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"status\": \"DaThanhToan\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/orders/DH_KHONG_TON_TAI/payment",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "orders",
+            "DH_KHONG_TON_TAI",
+            "payment"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_85_Kiem_Tra_Trang_Thai_Thanh_Toan_Khong_Hop_Le",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_01rc}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"status\": \"DaThanhToan\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/orders/DH20261207-692/payment",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "orders",
+            "DH20261207-692",
+            "payment"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_86_Kiem_Tra_Thanh_Toan_Khong_Dang_Nhap",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"status\": \"DaThanhToan\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/orders/DH20261207-692/payment",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "orders",
+            "DH20261207-692",
+            "payment"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "API_87_Kiem_Tra_Thanh_Toan_Khong_Du_Quyen",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{json_web_token_0lml}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:3000"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"status\": \"DaThanhToan\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:3000/api/admin/orders/DH20261207-692/payment",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "api",
+            "admin",
+            "orders",
+            "DH20261207-692",
+            "payment"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "exec": [
+          "\r",
+          "// Kiểm tra máy chủ không trả lỗi 5xx\r",
+          "pm.test(\"API không gặp lỗi máy chủ 5xx\", function () {\r",
+          "    pm.expect(pm.response.code).to.be.below(500);\r",
+          "});\r",
+          "\r",
+          "// Kiểm tra thời gian phản hồi\r",
+          "pm.test(\"Thời gian phản hồi dưới 5 giây\", function () {\r",
+          "    pm.expect(pm.response.responseTime).to.be.below(5000);\r",
+          "});\r",
+          "\r",
+          "// Kiểm tra JSON nếu API trả về JSON\r",
+          "pm.test(\"Dữ liệu JSON hợp lệ nếu có\", function () {\r",
+          "    const contentType = pm.response.headers.get(\"Content-Type\") || \"\";\r",
+          "    if (contentType.includes(\"application/json\")) {\r",
+          "        pm.response.to.be.json;\r",
+          "        pm.response.json();\r",
+          "    }\r",
+          "});\r",
+          ""
+        ],
+        "type": "text/javascript"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_0emr",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0tth",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0wvn",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0ya6",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1dzh",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0khz",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_13ag",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1dz4",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0nfr",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_02oh",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_12ar",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_18ty",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_13ro",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1582",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0c4j",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0sxx",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_02lk",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1apv",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_1cx0",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_05h5",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_15jq",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_01rc",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_0lml",
+      "secret": true
+    }
+  ]
+}
